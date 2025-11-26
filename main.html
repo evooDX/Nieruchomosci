@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anna Kowalska - Agent Nieruchomości | Doradztwo, Książki, E-booki</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset i podstawowe style */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gray: #6c757d;
+            --success: #28a745;
+            --gold: #f1c40f;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Nagłówek */
+        header {
+            background: linear-gradient(135deg, var(--primary), #4a6491);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--gold);
+        }
+        
+        /* Sekcja Hero - Agent Nieruchomości */
+        .agent-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+        }
+        
+        .agent-profile {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .agent-photo {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .agent-photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .agent-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .agent-info .title {
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+        
+        .agent-info p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .agent-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+        
+        .stat h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Sekcja usług dodatkowych */
+        .additional-services {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .card-content p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background: #c0392b;
+        }
+        
+        .btn-gold {
+            background: var(--gold);
+            color: var(--dark);
+        }
+        
+        .btn-gold:hover {
+            background: #f39c12;
+        }
+        
+        /* Sekcja ofert nieruchomości */
+        .properties {
+            padding: 4rem 0;
+            background: var(--light);
+        }
+        
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .property-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .property-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .property-info {
+            padding: 1.5rem;
+        }
+        
+        .property-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .property-info .location {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .property-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .property-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        /* Sekcja kontakt */
+        .contact {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-item i {
+            width: 20px;
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 50%;
+            color: var(--primary);
+            transition: background 0.3s, color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Stopka */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsywność */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .agent-profile {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .agent-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Nagłówek -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-home"></i>
+                    <h1>Anna Kowalska Nieruchomości</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Strona główna</a></li>
+                        <li><a href="#properties">Oferty</a></li>
+                        <li><a href="#services">Usługi</a></li>
+                        <li><a href="#contact">Kontakt</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Sekcja Agent Nieruchomości -->
+    <section class="agent-hero" id="home">
+        <div class="container">
+            <div class="agent-profile">
+                <div class="agent-photo">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Anna Kowalska - Agent Nieruchomości">
+                </div>
+                <div class="agent-info">
+                    <h2>Anna Kowalska</h2>
+                    <div class="title">Licencjonowany Agent Nieruchomości</div>
+                    <p>Z ponad 10-letnim doświadczeniem na rynku nieruchomości, pomogłam setkom klientów znaleźć ich wymarzony dom. Specjalizuję się w nieruchomościach mieszkaniowych i komercyjnych w Warszawie i okolicach.</p>
+                    <p>Moja filozofia pracy opiera się na indywidualnym podejściu do każdego klienta, transparentności i profesjonalizmie. Dzięki rozległej sieci kontaktów i znajomości rynku, mogę zaoferować najlepsze oferty dostosowane do Twoich potrzeb.</p>
+                    <a href="#contact" class="btn btn-gold">Umów się na konsultację</a>
+                    
+                    <div class="agent-stats">
+                        <div class="stat">
+                            <h3>250+</h3>
+                            <p>Zakończonych transakcji</p>
+                        </div>
+                        <div class="stat">
+                            <h3>10+</h3>
+                            <p>Lat doświadczenia</p>
+                        </div>
+                        <div class="stat">
+                            <h3>98%</h3>
+                            <p>Zadowolonych klientów</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sekcja ofert nieruchomości -->
+    <section class="properties" id="properties">
+        <div class="container">
+            <div class="section-title">
+                <h2>Aktualne Oferty</h2>
+                <p>Przeglądaj najnowsze nieruchomości dostępne w mojej ofercie</p>
+            </div>
+            
+            <div class="properties-grid">
+                <div class="property-card">
+                    <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="property-info">
+                        <h3>Nowoczesne mieszkanie w Śródmieściu</h3>
+                        <div class="location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Warszawa, Śródmieście</span>
+                        </div>
+                        <div class="property-details">
+                            <span><i class="fas fa-expand-arrows-alt"></i> 65 m²</span>
+                            <span><i class="fas fa-bed"></i> 3 sypialnie</span>
+                            <span><i class="fas fa-bath"></i> 2 łazienki</span>
+                        </div>
+                        <div class="property-price">850 000 zł</div>
+                        <a href="#" class="btn">Szczegóły oferty</a>
+                    </div>
+                </div>
+                
+                <div class="property-card">
+                    <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="property-info">
+                        <h3>Dom jednorodzinny z ogrodem</h3>
+                        <div class="location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Podkowa Leśna</span>
+                        </div>
+                        <div class="property-details">
+                            <span><i class="fas fa-expand-arrows-alt"></i> 140 m²</span>
+                            <span><i class="fas fa-bed"></i> 4 sypialnie</span>
+                            <span><i class="fas fa-bath"></i> 2 łazienki</span>
+                        </div>
+                        <div class="property-price">1 200 000 zł</div>
+                        <a href="#" class="btn">Szczegóły oferty</a>
+                    </div>
+                </div>
+                
+                <div class="property-card">
+                    <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="property-info">
+                        <h3>Apartament w nowej inwestycji</h3>
+                        <div class="location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Warszawa, Mokotów</span>
+                        </div>
+                        <div class="property-details">
+                            <span><i class="fas fa-expand-arrows-alt"></i> 48 m²</span>
+                            <span><i class="fas fa-bed"></i> 2 sypialnie</span>
+                            <span><i class="fas fa-bath"></i> 1 łazienka</span>
+                        </div>
+                        <div class="property-price">620 000 zł</div>
+                        <a href="#" class="btn">Szczegóły oferty</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="#" class="btn btn-accent">Zobacz wszystkie oferty</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sekcja usług dodatkowych -->
+    <section class="additional-services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dodatkowe Materiały</h2>
+                <p>Oprócz usług doradztwa nieruchomości, oferuję również materiały edukacyjne</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Książka -->
+                <div class="service-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="card-content">
+                        <h3>Poradnik kupna nieruchomości</h3>
+                        <p>Kompleksowy przewodnik po procesie zakupu nieruchomości. Dowiedz się, na co zwrócić uwagę, jak negocjować cenę i uniknąć częstych błędów.</p>
+                        <p><strong>Format:</strong> Drukowana książka, 256 stron</p>
+                        <p><strong>Cena:</strong> 49 zł</p>
+                        <a href="https://www.empik.com/ksiazki" class="btn" target="_blank">Kup książkę</a>
+                    </div>
+                </div>
+                
+                <!-- E-book -->
+                <div class="service-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="card-content">
+                        <h3>Inwestowanie w nieruchomości</h3>
+                        <p>E-book dla początkujących inwestorów. Poznaj strategie inwestycyjne, analizę opłacalności i metody zarządzania nieruchomościami.</p>
+                        <p><strong>Format:</strong> E-book (PDF), 180 stron</p>
+                        <p><strong>Cena:</strong> 29 zł</p>
+                        <a href="https://virtualo.pl/" class="btn" target="_blank">Kup e-booka</a>
+                    </div>
+                </div>
+                
+                <!-- Konsultacja -->
+                <div class="service-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="card-content">
+                        <h3>Indywidualna konsultacja</h3>
+                        <p>Spotkajmy się osobiście lub online, aby omówić Twoje potrzeby dotyczące nieruchomości. Przygotuję dla Ciebie spersonalizowaną ofertę.</p>
+                        <p><strong>Czas:</strong> 60 minut</p>
+                        <p><strong>Inwestycja:</strong> 200 zł</p>
+                        <a href="#contact" class="btn btn-accent">Umów konsultację</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sekcja kontakt -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Skontaktuj się ze mną</h2>
+                <p>Chętnie odpowiem na wszystkie Twoje pytania dotyczące nieruchomości</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Dane kontaktowe</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+48 123 456 789</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>anna.kowalska@nieruchomosci.pl</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>ul. Nieruchomości 15, 00-001 Warszawa</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Pon-Pt: 9:00-18:00, Sob: 10:00-14:00</span>
+                        </div>
+                    </div>
+                    
+                    <h3>Obserwuj mnie</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Imię i nazwisko" required>
+                        <input type="email" placeholder="Adres e-mail" required>
+                        <input type="tel" placeholder="Numer telefonu">
+                        <textarea placeholder="Twoja wiadomość" required></textarea>
+                        <button type="submit" class="btn btn-gold">Wyślij wiadomość</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stopka -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-home"></i>
+                    <h3>Anna Kowalska Nieruchomości</h3>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Polityka prywatności</a>
+                    <a href="#">Regulamin</a>
+                    <a href="#">Mapa strony</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Anna Kowalska Nieruchomości. Wszelkie prawa zastrzeżone.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
